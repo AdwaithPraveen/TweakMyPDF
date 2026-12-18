@@ -308,8 +308,11 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
           </div>
           <div>
             <p className="text-sm font-medium text-zinc-200 sm:text-base">
-              Drop <span className="text-white font-semibold">.pdf</span> or{' '}
-              <span className="text-white font-semibold">.docx</span> files here, or click to browse
+              Drop{' '}
+              <span className="text-white font-semibold">
+                {direction === 'pdf-to-docx' ? '.pdf' : '.docx'}
+              </span>{' '}
+              files here, or click to browse
             </p>
             <p className="mt-1 text-xs text-zinc-500">
               {direction === 'pdf-to-docx'
@@ -318,11 +321,17 @@ export const ConverterWorkspace: React.FC<ConverterWorkspaceProps> = ({
             </p>
           </div>
           <input
+            key={direction}
             ref={inputRef}
             type="file"
             multiple
-            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            accept={
+              direction === 'pdf-to-docx'
+                ? '.pdf,application/pdf'
+                : '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            }
             className="hidden"
+            onClick={(e) => e.stopPropagation()}
             onChange={(e) => {
               if (e.target.files?.length) enqueueFiles(e.target.files);
               e.target.value = '';
